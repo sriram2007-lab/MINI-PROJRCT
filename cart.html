@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment - EazyBuy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 500px;
+      width: 100%;
+      animation: slideUp 0.5s ease;
+    }
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+    .header-icon {
+      font-size: 64px;
+      margin-bottom: 15px;
+    }
+    h2 {
+      color: #2d3436;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      color: #666;
+      font-size: 15px;
+    }
+    .payment-section {
+      margin: 30px 0;
+    }
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #2d3436;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .qr-container {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+    .qr-container img {
+      width: 220px;
+      height: 220px;
+      border-radius: 15px;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .qr-text {
+      color: #666;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .upi-id {
+      background: white;
+      padding: 12px 20px;
+      border-radius: 10px;
+      margin-top: 15px;
+      font-weight: 600;
+      color: #667eea;
+      display: inline-block;
+    }
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 30px 0;
+      color: #999;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 2px;
+      background: #e0e0e0;
+    }
+    .divider::before { margin-right: 15px; }
+    .divider::after { margin-left: 15px; }
+    .radio-option {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 15px;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .radio-option:hover {
+      background: #e9ecef;
+      border-color: #667eea;
+    }
+    .radio-option input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+    }
+    .radio-option.selected {
+      background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+      border-color: #667eea;
+    }
+    .option-content {
+      flex: 1;
+    }
+    .option-title {
+      font-weight: 600;
+      color: #2d3436;
+      margin-bottom: 5px;
+      font-size: 16px;
+    }
+    .option-desc {
+      color: #666;
+      font-size: 13px;
+    }
+    .option-icon {
+      font-size: 32px;
+    }
+    .action-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+    }
+    button {
+      flex: 1;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'Poppins', sans-serif;
+    }
+    #placeOrderBtn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    #placeOrderBtn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    }
+    #backBtn {
+      background: #f0f0f0;
+      color: #666;
+    }
+    #backBtn:hover {
+      background: #e0e0e0;
+    }
+    .success-animation {
+      display: none;
+      text-align: center;
+      padding: 40px 0;
+    }
+    .success-icon {
+      font-size: 80px;
+      animation: scaleIn 0.5s ease;
+    }
+    @keyframes scaleIn {
+      from { transform: scale(0); }
+      to { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-icon">💳</div>
+      <h2>Complete Your Payment</h2>
+      <p class="subtitle">Choose your preferred payment method</p>
+    </div>
+
+    <div class="payment-section">
+      <div class="section-title">
+        <span>📱</span>
+        <span>Pay with UPI</span>
+      </div>
+      <div class="qr-container">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=upi://pay?pa=eazybuy@upi&pn=EazyBuy&am=100" alt="UPI QR Code">
+        <div class="qr-text">Scan with any UPI app</div>
+        <div class="upi-id">eazybuy@upi</div>
+      </div>
+    </div>
+
+    <div class="divider">OR</div>
+
+    <div class="payment-section">
+      <div class="section-title">
+        <span>💵</span>
+        <span>Other Payment Options</span>
+      </div>
+      
+      <label class="radio-option" id="codOption">
+        <input type="radio" name="payment" value="COD">
+        <div class="option-icon">🏪</div>
+        <div class="option-content">
+          <div class="option-title">Cash on Pickup</div>
+          <div class="option-desc">Pay when you collect your order</div>
+        </div>
+      </label>
+
+      <label class="radio-option" id="cardOption">
+        <input type="radio" name="payment" value="Card">
+        <div class="option-icon">💳</div>
+        <div class="option-content">
+          <div class="option-title">Card Payment</div>
+          <div class="option-desc">Debit/Credit card payment</div>
+        </div>
+      </label>
+    </div>
+
+    <div class="action-buttons">
+      <button id="backBtn">← Back</button>
+      <button id="placeOrderBtn">Place Order</button>
+    </div>
+
+    <div class="success-animation" id="successAnimation">
+      <div class="success-icon">✅</div>
+      <h3 style="margin-top: 20px; color: #26de81;">Order Placed Successfully!</h3>
+      <p style="color: #666; margin-top: 10px;">Redirecting to home...</p>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCTS5ibrEVOAohLxiK1h-qlpguK6ocK9u0",
+      authDomain: "eazy-buy-4d388.firebaseapp.com",
+      projectId: "eazy-buy-4d388",
+      storageBucket: "eazy-buy-4d388.firebasestorage.app",
+      messagingSenderId: "682218526805",
+      appId: "1:682218526805:web:c640bb8a82705bcb2adcdc"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    let userName = "Guest";
+    let selectedPayment = "UPI";
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        userName = user.email.split("@")[0];
+      } else {
+        window.location.href = "auth.html";
+      }
+    });
+
+    const radioOptions = document.querySelectorAll('.radio-option');
+    radioOptions.forEach(option => {
+      option.addEventListener('click', function() {
+        radioOptions.forEach(opt => opt.classList.remove('selected'));
+        this.classList.add('selected');
+        const radio = this.querySelector('input[type="radio"]');
+        radio.checked = true;
+        selectedPayment = radio.value;
+      });
+    });
+
+    document.querySelectorAll('input[type="radio"]').forEach(radio => {
+      radio.addEventListener('change', function() {
+        selectedPayment = this.value;
+      });
+    });
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      window.history.back();
+    });
+
+    document.getElementById("placeOrderBtn").addEventListener("click", async () => {
+      const checkedRadio = document.querySelector('input[name="payment"]:checked');
+      const paymentMethod = checkedRadio ? checkedRadio.value : "UPI";
+
+      try {
+        await addDoc(collection(db, "orders"), {
+          customer: userName,
+          payment: paymentMethod,
+          status: "Pending",
+          timestamp: new Date()
+        });
+
+        document.querySelector('.header').style.display = 'none';
+        document.querySelector('.payment-section').style.display = 'none';
+        document.querySelectorAll('.payment-section')[1].style.display = 'none';
+        document.querySelector('.divider').style.display = 'none';
+        document.querySelector('.action-buttons').style.display = 'none';
+        document.getElementById('successAnimation').style.display = 'block';
+
+        setTimeout(() => {
+          window.location.href = "grocery.html";
+        }, 2000);
+      } catch (err) {
+        console.error(err);
+        alert("❌ Error placing order. Please try again.");
+      }
+    });
+  </script>
+</body>
+</html>

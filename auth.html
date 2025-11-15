@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EazyBuy | Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Poppins", sans-serif;
+      background: url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1920') center/cover no-repeat fixed;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(76, 175, 80, 0.7) 0%, rgba(139, 195, 74, 0.6) 100%);
+      z-index: 1;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 25px;
+      padding: 45px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      animation: slideUp 0.6s ease;
+      position: relative;
+      z-index: 2;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .logo-container {
+      margin-bottom: 20px;
+    }
+    .logo-image {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    h2 {
+      background: linear-gradient(135deg, #4CAF50 0%, #8BC34A 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+      font-size: 32px;
+      font-weight: 700;
+    }
+    .subtitle {
+      color: #555;
+      margin-bottom: 35px;
+      font-size: 15px;
+      font-weight: 400;
+    }
+    .input-group {
+      position: relative;
+      margin-bottom: 22px;
+    }
+    .input-group input {
+      width: 100%;
+      padding: 16px 20px 16px 55px;
+      border-radius: 15px;
+      border: 2px solid #e0e0e0;
+      font-size: 15px;
+      transition: all 0.3s;
+      font-family: "Poppins", sans-serif;
+      background: white;
+    }
+    .input-group input:focus {
+      outline: none;
+      border-color: #4CAF50;
+      box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.1);
+    }
+    .input-group::before {
+      content: attr(data-icon);
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 22px;
+      z-index: 1;
+    }
+    button {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #4CAF50 0%, #8BC34A 100%);
+      color: white;
+      border: none;
+      border-radius: 15px;
+      font-size: 17px;
+      font-weight: 600;
+      margin-top: 12px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: "Poppins", sans-serif;
+      box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+    }
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(76, 175, 80, 0.4);
+    }
+    button:active {
+      transform: translateY(-1px);
+    }
+    p {
+      margin-top: 22px;
+      color: #666;
+      font-size: 14px;
+    }
+    a {
+      color: #4CAF50;
+      cursor: pointer;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    a:hover {
+      color: #388E3C;
+      text-decoration: underline;
+    }
+    #sellerContainer { display: none; }
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 28px 0;
+      color: #999;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #ddd, transparent);
+    }
+    .divider::before {
+      margin-right: 12px;
+    }
+    .divider::after {
+      margin-left: 12px;
+    }
+    .leaf-decoration {
+      position: absolute;
+      font-size: 40px;
+      opacity: 0.15;
+      animation: float 6s ease-in-out infinite;
+    }
+    .leaf-1 {
+      top: 20px;
+      left: 20px;
+      animation-delay: 0s;
+    }
+    .leaf-2 {
+      top: 60px;
+      right: 30px;
+      animation-delay: 2s;
+    }
+    .leaf-3 {
+      bottom: 40px;
+      left: 40px;
+      animation-delay: 4s;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(10deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="userContainer">
+    <div class="leaf-decoration leaf-1">🍃</div>
+    <div class="leaf-decoration leaf-2">🌿</div>
+    <div class="leaf-decoration leaf-3">🍀</div>
+    
+    <div class="logo-container">
+      <img src="./logo.jpeg" class="logo-image">
+    </div>
+    <h2 id="formTitle">Welcome Back!</h2>
+    <p class="subtitle" id="subtitle">Fresh groceries at your doorstep</p>
+
+    <div class="input-group" data-icon="📧">
+      <input type="email" id="email" placeholder="Email Address" />
+    </div>
+    <div class="input-group" data-icon="🔒">
+      <input type="password" id="password" placeholder="Password" />
+    </div>
+
+    <button id="loginBtn">Sign In</button>
+    <button id="signupBtn" style="display:none;">Create Account</button>
+
+    <p id="toggleText">
+      Don't have an account?
+      <a id="toggleLink">Sign Up</a>
+    </p>
+
+    <div class="divider">or</div>
+
+    <p><a id="sellerLoginLink">🏪 Login as Seller</a></p>
+  </div>
+
+  <div class="container" id="sellerContainer">
+    <div class="leaf-decoration leaf-1">🍃</div>
+    <div class="leaf-decoration leaf-2">🌿</div>
+    <div class="leaf-decoration leaf-3">🍀</div>
+    
+    <div class="logo-container">
+      <img src="LOGO.png" alt="EazyBuy Logo" class="logo-image">
+    </div>
+    <h2>Seller Dashboard</h2>
+    <p class="subtitle">Manage your fresh produce store</p>
+
+    <div class="input-group" data-icon="📱">
+      <input type="tel" id="sellerMobile" placeholder="Mobile Number" maxlength="10" />
+    </div>
+    <div class="input-group" data-icon="🔑">
+      <input type="password" id="sellerPass" placeholder="Seller Password" />
+    </div>
+
+    <button id="sellerBtn">Login as Seller</button>
+    <p><a id="backToUser">← Back to Customer Login</a></p>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { 
+      getAuth, 
+      signInWithEmailAndPassword, 
+      createUserWithEmailAndPassword,
+      sendEmailVerification,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCTS5ibrEVOAohLxiK1h-qlpguK6ocK9u0",
+      authDomain: "eazy-buy-4d388.firebaseapp.com",
+      projectId: "eazy-buy-4d388",
+      storageBucket: "eazy-buy-4d388.firebasestorage.app",
+      messagingSenderId: "682218526805",
+      appId: "1:682218526805:web:c640bb8a82705bcb2adcdc"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const loginBtn = document.getElementById("loginBtn");
+    const signupBtn = document.getElementById("signupBtn");
+    const toggleLink = document.getElementById("toggleLink");
+    const formTitle = document.getElementById("formTitle");
+    const toggleText = document.getElementById("toggleText");
+    const subtitle = document.getElementById("subtitle");
+    const sellerLoginLink = document.getElementById("sellerLoginLink");
+    const userContainer = document.getElementById("userContainer");
+    const sellerContainer = document.getElementById("sellerContainer");
+    const sellerBtn = document.getElementById("sellerBtn");
+    const backToUser = document.getElementById("backToUser");
+
+    let isLogin = true;
+
+    toggleLink.addEventListener("click", () => {
+      isLogin = !isLogin;
+      formTitle.textContent = isLogin ? "Welcome Back!" : "Join EazyBuy";
+      subtitle.textContent = isLogin ? "Fresh groceries at your doorstep" : "Start shopping for fresh groceries";
+      loginBtn.style.display = isLogin ? "block" : "none";
+      signupBtn.style.display = isLogin ? "none" : "block";
+      toggleText.childNodes[0].textContent = isLogin
+        ? "Don't have an account? "
+        : "Already have an account? ";
+      toggleLink.textContent = isLogin ? "Sign Up" : "Sign In";
+    });
+
+    sellerLoginLink.addEventListener("click", () => {
+      userContainer.style.display = "none";
+      sellerContainer.style.display = "block";
+    });
+    
+    backToUser.addEventListener("click", () => {
+      sellerContainer.style.display = "none";
+      userContainer.style.display = "block";
+    });
+
+    sellerBtn.addEventListener("click", () => {
+      const mobile = document.getElementById("sellerMobile").value.trim();
+      const pass = document.getElementById("sellerPass").value.trim();
+      if (!mobile || !pass) return alert("⚠️ Please fill all fields!");
+      if (pass === "eazybuy") {
+        localStorage.setItem("sellerMobile", mobile);
+        alert("✅ Seller logged in successfully!");
+        window.location.href = "seller.html";
+      } else {
+        alert("❌ Invalid password!");
+      }
+    });
+
+    loginBtn.addEventListener("click", async () => {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      try {
+        const userCredential = await signInWithEmailAndPassword(auth, email, password);
+        const user = userCredential.user;
+        if (!user.emailVerified) {
+          alert("⚠️ Please verify your email before logging in!");
+          return;
+        }
+        alert("✅ Login successful!");
+        window.location.href = "grocery.html";
+      } catch (error) {
+        alert("❌ " + error.message);
+      }
+    });
+
+    signupBtn.addEventListener("click", async () => {
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert("⚠️ Please enter a valid email!");
+        return;
+      }
+      try {
+        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+        await sendEmailVerification(userCredential.user);
+        alert("🎉 Account created! Please verify your email then login.");
+        isLogin = true;
+        formTitle.textContent = "Welcome Back!";
+        subtitle.textContent = "Fresh groceries at your doorstep";
+        loginBtn.style.display = "block";
+        signupBtn.style.display = "none";
+        toggleText.childNodes[0].textContent = "Don't have an account? ";
+        toggleLink.textContent = "Sign Up";
+      } catch (error) {
+        alert("❌ " + error.message);
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (user && user.emailVerified) window.location.href = "grocery.html";
+    });
+  </script>
+</body>
+</html>

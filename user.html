@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rural Store Hub</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: #f2f2f2;
+    }
+    header {
+      background: #00a86b;
+      color: #fff;
+      padding: 15px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      font-size: 22px;
+      margin: 0;
+    }
+    .cart-icon {
+      font-size: 26px;
+      cursor: pointer;
+      position: relative;
+    }
+    .cart-count {
+      background: red;
+      color: #fff;
+      border-radius: 50%;
+      font-size: 14px;
+      padding: 2px 6px;
+      position: absolute;
+      top: -8px;
+      right: -10px;
+    }
+    .items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      padding: 25px;
+    }
+    .item {
+      background: #fff;
+      border-radius: 15px;
+      padding: 10px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+    .item:hover {
+      transform: translateY(-3px);
+    }
+    .item img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .item h3 {
+      margin: 10px 0 5px;
+    }
+    .item p {
+      color: #00a86b;
+      font-weight: 600;
+    }
+    .item button {
+      background: #00a86b;
+      border: none;
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .item button:hover {
+      background: #007a54;
+    }
+    .cart {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 350px;
+      height: 100vh;
+      background: #fff;
+      box-shadow: -3px 0 10px rgba(0,0,0,0.2);
+      transition: 0.4s;
+      padding: 20px;
+      overflow-y: auto;
+      z-index: 99;
+    }
+    .cart.open {
+      right: 0;
+    }
+    .cart h2 {
+      margin-top: 0;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 10px 0;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 5px;
+    }
+    .cart-item p {
+      margin: 0;
+    }
+    .checkout {
+      background: #00a86b;
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 10px;
+      margin-top: 15px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .order-history {
+      margin-top: 25px;
+    }
+    .order {
+      background: #f8f8f8;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-left: 5px solid #00a86b;
+    }
+    .order p {
+      margin: 4px 0;
+    }
+    .clear-history {
+      background: #ff4747;
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Rural Store Hub</h1>
+    <div class="cart-icon" id="cartIcon">🛒<span class="cart-count" id="cartCount">0</span></div>
+  </header>
+
+  <div class="items" id="itemsContainer"></div>
+
+  <div class="cart" id="cart">
+    <h2>Your Cart</h2>
+    <div id="cartItems"></div>
+    <button class="checkout" id="checkoutBtn">Place Order</button>
+
+    <div class="order-history" id="orderHistory">
+      <h3>Order History</h3>
+      <div id="ordersList"></div>
+      <button class="clear-history" id="clearHistoryBtn">Clear History</button>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      { name: "Rice (1kg)", price: 55, img: "https://images.unsplash.com/photo-1601050690597-1ee5a531c824" },
+      { name: "Wheat Flour (1kg)", price: 45, img: "https://images.unsplash.com/photo-1586201375761-83865001e31b" },
+      { name: "Sugar (1kg)", price: 50, img: "https://images.unsplash.com/photo-1612182061431-3e77b3bb8a49" },
+      { name: "Cooking Oil (1L)", price: 180, img: "https://images.unsplash.com/photo-1606813902911-9f82b4e8bdb6" },
+      { name: "Milk (1L)", price: 60, img: "https://images.unsplash.com/photo-1606755962773-d324d53c9f17" },
+      { name: "Eggs (12)", price: 75, img: "https://images.unsplash.com/photo-1558818498-28c1e002f9b4" },
+      { name: "Onions (1kg)", price: 15, img: "https://images.unsplash.com/photo-1590080875832-840f9e1ef22b" },
+      { name: "Potatoes (1kg)", price: 25, img: "https://images.unsplash.com/photo-1571689936114-2d3033bba9b2" },
+      { name: "Tomatoes (1kg)", price: 22, img: "https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2" },
+      { name: "Green Chillies (1kg)", price: 25, img: "https://images.unsplash.com/photo-1602423994523-06b0d5093e49" },
+      { name: "Garlic (1kg)", price: 120, img: "https://images.unsplash.com/photo-1615485294477-b8b2c597c10a" },
+      { name: "Toor Dal (1kg)", price: 150, img: "https://images.unsplash.com/photo-1640362860295-4c5a5a8a9e9c" },
+      { name: "Chickpeas (1kg)", price: 130, img: "https://images.unsplash.com/photo-1622209719504-1e2b497bb7d8" },
+      { name: "Turmeric Powder (100g)", price: 25, img: "https://images.unsplash.com/photo-1627483262210-87235e6a6095" },
+      { name: "Cumin (100g)", price: 30, img: "https://images.unsplash.com/photo-1600697849902-7f9a68dabe9c" },
+      { name: "Salt (1kg)", price: 30, img: "https://images.unsplash.com/photo-1615484477372-902736b7cfdf" },
+      { name: "Jaggery (1kg)", price: 70, img: "https://images.unsplash.com/photo-1616083109578-2f9d90c53b44" },
+      { name: "Ladies Finger (1kg)", price: 40, img: "https://images.unsplash.com/photo-1626266061392-3ed9b2d60e4a" },
+      { name: "Cabbage (1kg)", price: 15, img: "https://images.unsplash.com/photo-1601050822263-50e3e3e12ec1" },
+      { name: "Curd (1kg)", price: 70, img: "https://images.unsplash.com/photo-1623701074036-1cfd5bea07e4" },
+      { name: "Ghee (500g)", price: 350, img: "https://images.unsplash.com/photo-1632935125153-d52e0fca2580" },
+      { name: "Tea (250g)", price: 180, img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93" },
+      { name: "Bread (loaf)", price: 10, img: "https://images.unsplash.com/photo-1612874742237-6526221588e6" },
+      { name: "Bananas (1kg)", price: 50, img: "https://images.unsplash.com/photo-1574226516831-e1dff420e12e" },
+      { name: "Apples (1kg)", price: 180, img: "https://images.unsplash.com/photo-1567306226416-28f0efdc88ce" }
+    ];
+
+    const itemsContainer = document.getElementById("itemsContainer");
+    const cart = document.getElementById("cart");
+    const cartIcon = document.getElementById("cartIcon");
+    const cartCount = document.getElementById("cartCount");
+    const cartItems = document.getElementById("cartItems");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+    const ordersList = document.getElementById("ordersList");
+    const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+
+    let cartData = [];
+    let orderHistory = JSON.parse(localStorage.getItem("orderHistory") || "[]");
+
+    products.forEach(p => {
+      const div = document.createElement("div");
+      div.classList.add("item");
+      div.innerHTML = `
+        <img src="${p.img}" alt="${p.name}">
+        <h3>${p.name}</h3>
+        <p>₹${p.price}</p>
+        <button>Add to Cart</button>
+      `;
+      div.querySelector("button").addEventListener("click", () => addToCart(p));
+      itemsContainer.appendChild(div);
+    });
+
+    cartIcon.addEventListener("click", () => {
+      cart.classList.toggle("open");
+    });
+
+    function addToCart(product) {
+      const existing = cartData.find(p => p.name === product.name);
+      if (existing) existing.qty++;
+      else cartData.push({ ...product, qty: 1 });
+      updateCart();
+    }
+
+    function updateCart() {
+      cartItems.innerHTML = "";
+      cartData.forEach(p => {
+        const item = document.createElement("div");
+        item.classList.add("cart-item");
+        item.innerHTML = `
+          <p>${p.name} x${p.qty}</p>
+          <p>₹${p.price * p.qty}</p>
+        `;
+        cartItems.appendChild(item);
+      });
+      cartCount.textContent = cartData.reduce((a, b) => a + b.qty, 0);
+    }
+
+    checkoutBtn.addEventListener("click", () => {
+      if (cartData.length === 0) return alert("Cart is empty!");
+      const newOrder = {
+        id: Date.now(),
+        items: [...cartData],
+        status: "Processing"
+      };
+      orderHistory.push(newOrder);
+      localStorage.setItem("orderHistory", JSON.stringify(orderHistory));
+      cartData = [];
+      updateCart();
+      renderOrders();
+      alert("✅ Order placed successfully!");
+    });
+
+    function renderOrders() {
+      ordersList.innerHTML = "";
+      orderHistory.forEach(order => {
+        const orderDiv = document.createElement("div");
+        orderDiv.classList.add("order");
+        orderDiv.innerHTML = `
+          <p><strong>Order #${order.id}</strong></p>
+          <p>Status: <b>${order.status}</b></p>
+          <p>Items: ${order.items.map(i => `${i.name} x${i.qty}`).join(", ")}</p>
+        `;
+        ordersList.appendChild(orderDiv);
+      });
+    }
+
+    clearHistoryBtn.addEventListener("click", () => {
+      if (confirm("Clear all order history?")) {
+        localStorage.removeItem("orderHistory");
+        orderHistory = [];
+        renderOrders();
+      }
+    });
+
+    renderOrders();
+  </script>
+</body>
+</html>
